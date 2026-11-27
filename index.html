@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Birthday Surprise 🐱</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffe0e9, #fce8d5, #e9d9ff);
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 430px;
+    background: rgba(255,255,255,0.8);
+    padding: 30px 20px;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px #d69aaf55;
+    position: relative;
+}
+
+h1 {
+    color: #d45b83;
+    margin-bottom: 15px;
+    font-size: 26px;
+}
+
+.kitten {
+    font-size: 100px;
+    display: inline-block;
+    animation: knock 1s infinite alternate;
+}
+
+@keyframes knock {
+    from { transform: rotate(-8deg); }
+    to { transform: rotate(8deg); }
+}
+
+.door {
+    width: 170px;
+    height: 220px;
+    margin: 15px auto;
+    background: linear-gradient(90deg, #9b593b, #6d382c);
+    border: 7px solid #633529;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 15px;
+    transition: transform 1s;
+    transform-origin: left;
+}
+
+.door.open {
+    transform: perspective(600px) rotateY(-65deg);
+}
+
+.knob {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: gold;
+}
+
+p {
+    color: #80566b;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+button {
+    background: #e879a0;
+    border: none;
+    color: white;
+    padding: 13px 23px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px 5px;
+    box-shadow: 0 5px 12px #e879a055;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #d65383;
+}
+
+.hidden {
+    display: none;
+}
+
+.gift {
+    font-size: 110px;
+    cursor: pointer;
+    animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+    to { transform: translateY(-12px); }
+}
+
+.message {
+    background: #fff0f5;
+    border: 2px dashed #e879a0;
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 20px;
+    animation: appear 1s;
+}
+
+.message h2 {
+    color: #d65383;
+    margin-bottom: 12px;
+}
+
+.message p {
+    color: #75445b;
+    font-size: 17px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 24px;
+    animation: float 5s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    color: #bc7390;
+    font-size: 12px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- FIRST SCENE -->
+    <div id="scene1">
+        <h1>Someone is at your door! 🚪</h1>
+
+        <div class="kitten">🐱</div>
+
+        <p>
+            Knock knock!! 🐾<br>
+            A tiny visitor has arrived with something special!
+        </p>
+
+        <div class="door" id="door">
+            <div class="knob"></div>
+        </div>
+
+        <button onclick="openDoor()">Open the Door 🚪</button>
+    </div>
+
+    <!-- SECOND SCENE -->
+    <div id="scene2" class="hidden">
+        <h1>Surprise! 🥹💗</h1>
+
+        <div class="kitten">🐱🎀</div>
+
+        <p>
+            Meowww!! Are you Free ? I brought something for you!<br>
+            But shhhh... it's a little secret! 🤫
+        </p>
+
+        <div class="gift" onclick="openGift()">🎁</div>
+
+        <p>There is a special message inside this box!</p>
+
+        <button onclick="openGift()">Open Your Surprise 💝</button>
+    </div>
+
+    <!-- THIRD SCENE -->
+    <div id="scene3" class="hidden">
+        <h1>Yayyy!! You opened it! 💕</h1>
+
+        <div class="message">
+            <div style="font-size:50px;">💌</div>
+
+            <h2>A Little Secret For You...</h2>
+
+            <p>
+                Hey, my favourite person! 🥰
+                <br><br>
+                This little kitten came all the way
+                just to remind you that someone is
+                super excited about your special day!
+                <br><br>
+                You deserve endless happiness,
+                beautiful memories, lots of laughter
+                and all the love in the world.
+                <br><br>
+                And because I couldn't wait...
+            </p>
+
+            <h2>🎂 HAPPY ADVANCE BIRTHDAY Chirag in Advanced !! 🎂</h2>
+
+            <p>
+                May your smile always shine brighter
+                than all the stars! ✨
+                <br><br>
+                Lots of love! ❤️🐱
+            </p>
+        </div>
+
+        <div style="font-size:35px; margin-top:15px;">
+            🎈🎉💗🎂🎁
+        </div>
+
+        <p>Made with a little magic and lots of love.</p>
+    </div>
+
+    <div class="footer">A tiny surprise, just for you 💗</div>
+
+</div>
+
+<script>
+function openDoor() {
+    document.getElementById("door").classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("scene1").classList.add("hidden");
+        document.getElementById("scene2").classList.remove("hidden");
+    }, 900);
+}
+
+function openGift() {
+    document.getElementById("scene2").classList.add("hidden");
+    document.getElementById("scene3").classList.remove("hidden");
+
+    // Floating hearts
+    for (let i = 0; i < 35; i++) {
+        setTimeout(createHeart, i * 120);
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️", "💕", "💗", "✨", "💖"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+</script>
+
+</body>
+</html>
